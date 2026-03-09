@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asignación Aleatoria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="header-section">
+      <h1>Asignación Aleatoria</h1>
+      <p>
+        Creado por Elena Llaudet, coautora de
+        <a href="https://bit.ly/dss_textbook" target="_blank" rel="noopener noreferrer">Data Analysis for Social Science</a>
+        y adaptado por Guillermo Solovey.
+      </p>
+    </header>
+
+    <section class="content-section">
+      <div class="info-box">
+        La asignación aleatoria vuelve comparables a los grupos experimental y de control cuando el tamaño muestral es lo suficientemente grande.
+      </div>
+
+      <p class="intro-text">
+        Supongamos una muestra de <em>n</em> individuos en la que el 20% es naranja, 10% es azul, 20% es rosa, 30% es verde y 20% es violeta.
+        Si asignamos aleatoriamente a cada individuo al grupo experimental o al de control, ambos grupos tienden a tener proporciones parecidas a medida que aumenta <em>n</em>.
+      </p>
+
+      <ol class="step-list">
+        <li>
+          Con <strong>n = 20</strong>, los grupos pueden quedar desbalanceados y no ser comparables.
+        </li>
+        <li>
+          Mové el control para aumentar <strong>n</strong> y observá cómo los grupos experimental y de control empiezan a parecerse.
+        </li>
+        <li>
+          Cerca de <strong>n = 300</strong>, ambos grupos suelen mostrar proporciones similares, por lo que resultan más comparables.
+        </li>
+      </ol>
+
+      <section class="layout-row">
+        <aside class="controls-panel">
+          <label for="sample-size">Tamaño muestral <em>n</em>:</label>
+          <p>
+            Mové el control para ver cómo la asignación aleatoria mejora la comparabilidad de los grupos.
+          </p>
+          <input type="range" id="sample-size" min="20" max="300" step="10" value="20">
+          <div class="slider-value">
+            Valor actual: <span id="sample-size-value">20</span>
+          </div>
+          <button id="reassign-btn" type="button">Generar nueva asignación</button>
+        </aside>
+
+        <section class="chart-panel">
+          <div class="chart-item">
+            <h2>Grupo experimental</h2>
+            <p id="treatment-n">n_e = 10</p>
+            <div class="canvas-wrap">
+              <canvas id="treatment-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-item">
+            <h2>Grupo control</h2>
+            <p id="control-n">n_c = 10</p>
+            <div class="canvas-wrap">
+              <canvas id="control-chart"></canvas>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="notes-section">
+        <strong>Nota:</strong> <em>n</em> es el tamaño muestral total, <em>n_e</em> es el tamaño del grupo experimental y <em>n_c</em> es el tamaño del grupo de control.
+        Los números sobre cada barra muestran el conteo de individuos por tipo.
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
